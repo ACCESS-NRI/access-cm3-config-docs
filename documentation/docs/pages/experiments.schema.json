@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "experiments.schema.json",
+  "title": "ACCESS-CM3 experiments list",
+  "description": "Schema for experiments.yaml, which generates the table on pages/Experiments.md. Checked by .github/workflows/validate-experiments.yml.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "experiment",
+      "model",
+      "scenario"
+    ],
+    "properties": {
+      "experiment": {
+        "description": "Run name, e.g. the run's folder name; must be unique in the file (checked by the script, not the schema).",
+        "type": "string",
+        "minLength": 1
+      },
+      "model": {
+        "description": "The \"ACCESS model\" filter. ACCESS-CM2 runs are listed for comparison.",
+        "enum": [
+          "ACCESS-CM3",
+          "ACCESS-CM2"
+        ]
+      },
+      "scenario": {
+        "description": "The \"Scenario\" filter.",
+        "enum": [
+          "Present day",
+          "Pre-industrial"
+        ]
+      },
+      "deleted": {
+        "description": "true if the output no longer exists. Defaults to false. Such runs are hidden unless \"Show deleted\" is ticked.",
+        "type": "boolean"
+      },
+      "config": {
+        "description": "Branch, tag or commit in ACCESS-NRI/access-cm3-configs the run used (shown as the link text, a commit shortened).",
+        "type": "string",
+        "minLength": 1
+      },
+      "date": {
+        "description": "YYYY-MM-DD, roughly when the run was completed.",
+        "type": "string",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+        "format": "date"
+      },
+      "description": {
+        "type": "string"
+      },
+      "build": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "um": {
+            "description": "Commit in ACCESS-NRI/UM.",
+            "$ref": "#/$defs/commit"
+          },
+          "om3": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "commit",
+              "release"
+            ],
+            "properties": {
+              "commit": {
+                "description": "Commit in ACCESS-NRI/ACCESS-OM3.",
+                "$ref": "#/$defs/commit"
+              },
+              "release": {
+                "description": "The ACCESS-OM3 release this build is, or is based on (the \"OM3 version\" filter): `git describe --tags <commit>` in a clone of ACCESS-NRI/ACCESS-OM3 gives e.g. 2026.05.002-11-ge1fc2a8, so 2026.05.002. Quote it in YAML.",
+                "type": "string",
+                "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{3}$"
+              }
+            }
+          }
+        }
+      },
+      "years": {
+        "description": "Length of the run, in years.",
+        "type": "string",
+        "minLength": 1
+      },
+      "datastore": {
+        "description": "Path to the ESM datastore JSON on Gadi (its folder is the output path).",
+        "type": "string",
+        "pattern": "^/g/data/.+\\.json$"
+      },
+      "output": {
+        "description": "Output folder on Gadi, for a run without a datastore.",
+        "type": "string",
+        "pattern": "^/g/data/.+$"
+      },
+      "om3_config": {
+        "description": "Where the ocean configuration (app/um/file) was copied from in ACCESS-NRI/access-om3-configs, if known (see ACCESS-NRI/access-cm3-configs#55). Shown under Model build.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "commit"
+        ],
+        "properties": {
+          "branch": {
+            "description": "Branch, shown as the link text (defaults to the short commit).",
+            "type": "string",
+            "minLength": 1
+          },
+          "commit": {
+            "description": "Commit in ACCESS-NRI/access-om3-configs.",
+            "$ref": "#/$defs/commit"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$"
+    }
+  }
+}

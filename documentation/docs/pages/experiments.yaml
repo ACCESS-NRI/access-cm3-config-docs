@@ -1,0 +1,79 @@
+# The experiments listed on the Experiments page (pages/Experiments.md builds its table from this file).
+# Fields are described in experiments.schema.json, which .github/workflows/validate-experiments.yml checks.
+# Newest first is not required: the table sorts by date.
+#
+# om3.release: the ACCESS-OM3 release the OM3 build is based on (the "OM3 version" filter). For a build that isn't a
+# release, it is the release it follows: in a clone of ACCESS-NRI/ACCESS-OM3, `git describe --tags <commit>` gives
+# e.g. 2026.05.002-11-ge1fc2a8, i.e. 11 commits after 2026.05.002.
+#
+# om3_config (optional): the access-om3-configs branch and commit the ocean configuration (app/um/file) was copied from,
+# once known; see https://github.com/ACCESS-NRI/access-cm3-configs/issues/55.
+
+- experiment: cm3-run-11-08-2025-25km-beta-om3-new-um-params
+  model: ACCESS-CM3
+  scenario: Present day
+  description: CM3 present day control run.
+  years: "50"
+  datastore: /g/data/zv30/non-cmip/ACCESS-CM3/cm3-run-11-08-2025-25km-beta-om3-new-um-params/cm3-demo-datastore/cm3-demo-datastore.json
+
+- experiment: cm3-run-20-01-2026-om3-update
+  model: ACCESS-CM3
+  scenario: Present day
+  config: 7c544cc2bfce97d28cf877b63620a6757a2aa273
+  date: 2026-03-17
+  description: CM3 present day control run. This run features updated OM3 components, pseudo-iceberg fluxes, and a more accurate wind stress remapping.
+  build:
+    um: 3ed9cb65e997b4453ee362f73876db2cb6b62036
+    om3:
+      commit: a5b511da9573b106c3a98dc16e3b9668bfb597f1
+      release: "2025.08.001"
+  years: "100"
+  datastore: /g/data/zv30/non-cmip/ACCESS-CM3/cm3-run-20-01-2026-om3-update/cm3-datastore/cm3-datastore.json
+
+- experiment: cm3-run-03-06-2026
+  model: ACCESS-CM3
+  scenario: Present day
+  config: cm3-run-03-06-2026
+  date: 2026-06-29
+  description: CM3 present day control run. This run features pseudo-iceberg melt fluxes spread according to a monthly climatologally (both basal and calving), improved atmosphere sea-ice windstress calculations, and includes meltponds (erroneously turned off in the previous run).
+  build:
+    um: 6e401a69402e603c21de607f617fa7951f18051e
+    om3:
+      commit: f5d40a69fd31052448b80b157e37d361118092ff
+      release: "2026.05.000"
+  years: "50"
+  datastore: /g/data/zv30/non-cmip/ACCESS-CM3/cm3-run-03-06-2026/cm3-datastore/cm3-datastore.json
+
+- experiment: cm3-run-27-07-2026-PD-control
+  model: ACCESS-CM3
+  scenario: Present day
+  config: cm3-run-27-07-2026-PD-control
+  date: 2026-08-17
+  description: CM3 present day control run. This run uses the GC5-central UM configuration, CMIP6 inputs, and includes several polar and tripolar bugfixes.
+  build:
+    um: 5491e5542e3f2f3fe828e0fbd3aa308c2baa8ea1
+    om3:
+      commit: e1fc2a885bfd0740b9ae2b7a5e41482077397023
+      release: "2026.05.002"
+  years: "50"
+  datastore: /g/data/zv30/non-cmip/ACCESS-CM3/cm3-run-27-07-2026-PD-control/cm3-datastore/cm3-datastore.json
+
+- experiment: cm3-run-27-07-2026-PI-control
+  model: ACCESS-CM3
+  scenario: Pre-industrial
+  config: cm3-run-27-07-2026-PI-control
+  date: 2026-08-18
+  description: CM3 pre-industrial control run. This run uses the GC5-central UM configuration, CMIP6 inputs, and includes several polar and tripolar bugfixes.
+  build:
+    um: 5491e5542e3f2f3fe828e0fbd3aa308c2baa8ea1
+    om3:
+      commit: e1fc2a885bfd0740b9ae2b7a5e41482077397023
+      release: "2026.05.002"
+  years: "50"
+  datastore: /g/data/zv30/non-cmip/ACCESS-CM3/cm3-run-27-07-2026-PI-control/cm3-datastore/cm3-datastore.json
+
+- experiment: cz861
+  model: ACCESS-CM2
+  scenario: Present day
+  description: CM2 25km present day control run for comparison. We recommend comparing the first N years of this run to ACCESS-CM3 runs to assess the spin-up.
+  output: /g/data/lg87/wgh581/cz861/
