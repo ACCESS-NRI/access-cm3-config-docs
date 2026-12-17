@@ -6,9 +6,11 @@ The below data is from unreleased configurations, and there is no guarantee that
 
 In CM3 experiments ocean initial conditions are taken from a "cold start" in ACCESS-OM3 (e.g., WOA2023 January).
 
-Key ACCESS-CM2 experiments are also listed (choose "ACCESS-CM2" under ACCESS model). When evaluating CM3 we encourage comparisons between CM2 and CM3.
+The table can be filtered by:
 
-"OM3 version" is the ACCESS-OM3 release each run's OM3 *build* (the compiled model) is based on; most CM3 runs use a development build a few commits after that release (see Model build). Where known, Model build also shows which access-om3-configs commit the run's ocean *configuration* was copied from ([access-cm3-configs#55](https://github.com/ACCESS-NRI/access-cm3-configs/issues/55)).
+- **ACCESS model**: ACCESS-CM3, or key ACCESS-CM2 experiments listed for comparison. When evaluating CM3 we encourage comparisons between CM2 and CM3.
+- **Scenario**: present day or pre-industrial control.
+- **OM3 version**: the ACCESS-OM3 release each run's OM3 build is based on. Most runs use a development build a few commits after that release: Model build gives the exact commit.
 
 This data, and the configurations they are based on, are licensed by 
 [CC-by-4.0](https://creativecommons.org/licenses/by/4.0/) and therefore can be freely shared, 
